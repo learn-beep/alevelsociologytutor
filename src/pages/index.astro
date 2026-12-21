@@ -1,11 +1,13 @@
 ---
+import { groupIcon, iconSvg } from '../lib/icons.js';
 import Base from '../layouts/Base.astro';
 import { allTopics, allQuestions, allPapers, groupInfo } from '../lib/data';
 import { decks } from '../lib/decks';
 import Icon from '../components/Icon.astro';
 const order = ['educational-achievement','role-of-education','processes-within-schools','education-policy','methods-in-context','research-methods','positivism-and-interpretivism','marriage-divorce-and-family-diversity','identity-class-gender-ethnicity','secularisation','development-and-underdevelopment','media-ownership-and-control','health-inequalities','poverty','social-distribution-of-crime','globalisation-green-and-state-crime'];
 const top = order.map((s) => allTopics.find((t) => t.slug === s)).filter(Boolean);
-const topics = allTopics.map((t) => ({ slug: t.slug, name: t.name, parts: t.parts }));
+const topics = allTopics.map((t) => ({ slug: t.slug, name: t.name, parts: t.parts, k: groupIcon(t.group) }));
+const icons = Object.fromEntries([...new Set(topics.map((t) => t.k))].map((k) => [k, iconSvg(k)]));
 const essays = allQuestions.filter((q) => q.marks >= 16).length;
 const current = allQuestions.filter((q) => !q.notCurrentSpec).length;
 const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).sort((a, b) => Number(b.split(' ')[1]) - Number(a.split(' ')[1]))[0];
@@ -30,16 +32,16 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
     <a href="/mock/"><Icon name="timer" />Mock</a>
   </nav>
 
-  <label for="topic-search" class="muted">Find a topic</label>
+  <label for="topic-search" class="muted h-ico"><Icon name="search" />Find a topic</label>
   <input id="topic-search" class="search" type="search" placeholder="e.g. secularisation, labelling, family diversity" autocomplete="off" />
 
-  <h2 class="strand-head">Most-examined topics</h2>
+  <h2 class="strand-head h-ico"><Icon name="star" />Most-examined topics</h2>
   <ul class="topic-list" id="topic-list">
-    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span>{t.name}</span><span class="strand"><span class={`badge badge-${groupInfo(t.group).badge}`}>{groupInfo(t.group).short}</span> {t.parts} parts</span></a></li>)}
+    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span class="t-ico"><Icon name={groupIcon(t.group)} />{t.name}</span><span class="strand"><span class={`badge badge-${groupInfo(t.group).badge}`}>{groupInfo(t.group).short}</span> {t.parts} parts</span></a></li>)}
   </ul>
   <p><a href="/questions/">All {allTopics.length} topics by paper and option</a></p>
 
-  <h2>Everything on the site</h2>
+  <h2 class="h-ico"><Icon name="layers" />Everything on the site</h2>
   <div class="tiles">
     <a class="tile-card" href="/past-papers/"><Icon name="file" /><strong>Past papers</strong><span>Every 7192 and 7191 paper since 2016 with a question-by-question table, including the 2016–2019 series AQA no longer hosts</span></a>
     <a class="tile-card" href="/practice/"><Icon name="target" /><strong>Practice</strong><span>Real questions one at a time, self-marked against the mark scheme and the level bands</span></a>
@@ -54,7 +56,7 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
     <a class="tile-card" href="/tutors/"><Icon name="users" /><strong>Your tutor</strong><span>Mark: former AQA examiner, 25 years teaching Sociology, online one-to-one</span></a>
   </div>
 
-  <script define:vars={{ topics }}>
+  <script define:vars={{ topics, icons }}>
     try {
       const ticks = JSON.parse(localStorage.getItem('malt-spec') || '{}'), scores = JSON.parse(localStorage.getItem('malt-scores') || '{}');
       const nTicks = Object.values(ticks).filter(Boolean).length, rows = Object.entries(scores);
@@ -75,7 +77,7 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
       if (!q) { list.innerHTML = initial; return; }
       const items = topics.filter((t) => t.name.toLowerCase().includes(q) || t.slug.includes(q.replace(/\s+/g, '-')));
       list.innerHTML = items.length
-        ? items.map((t) => `<li><a href="/questions/${t.slug}/"><span>${t.name}</span><span class="strand">${t.parts} parts</span></a></li>`).join('')
+        ? items.map((t) => `<li><a href="/questions/${t.slug}/"><span class="t-ico">${icons[t.k] || ''}${t.name}</span><span class="strand">${t.parts} parts</span></a></li>`).join('')
         : '<li class="muted">No topic matches that. <a href="/questions/">Browse all topics</a>.</li>';
     });
   </script>

@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { allPapers, AQA_MATERIALS } from '../../lib/data';
 const seriesList = [...new Set([...allPapers].sort((a, b) => b.year - a.year).map((p) => p.series))];
@@ -8,12 +9,12 @@ const cell = (series, spec, n) => allPapers.find((p) => p.series === series && p
   <h1>AQA A-level Sociology past papers</h1>
   <p>Every 7192 and 7191 series since 2016, plus AQA's specimen papers. Each paper page lists every question with its topic, marks, assessment objectives and type, and shows the questions with their mark schemes and examiner's comments. AQA's own site now starts at November 2020; the June 2016–2019 papers here are AQA's original papers, taken from copies kept online.</p>
   <p><a class="btn" href={AQA_MATERIALS} rel="noopener">AQA's assessment resources</a></p>
-  <h2>A level (7192)</h2>
+  <h2 class="h-ico"><Icon name="file" />A level (7192)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Series</th><th>Paper 1</th><th>Paper 2</th><th>Paper 3</th></tr></thead>
     <tbody>{seriesList.map((s) => <tr><td>{s}</td>{[1, 2, 3].map((n) => { const p = cell(s, '7192', n); return <td>{p ? <a href={`/past-papers/${p.slug}/`}>{p.paper}</a> : '—'}</td>; })}</tr>)}</tbody>
   </table></div>
-  <h2 id="as">AS (7191)</h2>
+  <h2 id="as" class="h-ico"><Icon name="file" />AS (7191)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Series</th><th>Paper 1</th><th>Paper 2</th></tr></thead>
     <tbody>{seriesList.map((s) => <tr><td>{s}</td>{[1, 2].map((n) => { const p = cell(s, '7191', n); return <td>{p ? <a href={`/past-papers/${p.slug}/`}>{p.paper}</a> : '—'}</td>; })}</tr>)}</tbody>

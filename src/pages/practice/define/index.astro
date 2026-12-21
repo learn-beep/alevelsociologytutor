@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import Base from '../../../layouts/Base.astro';
 ---
 <Base title="Define it: AQA Sociology 2-mark define and explain questions, rapid round" description="Every 2-mark 'define the term' and 'using one example, briefly explain' question from AQA AS Sociology papers as a rapid round: say the answer, reveal the mark scheme, mark yourself 0, 1 or 2." context="define" leadLine="Definitions fine but the 4-markers slipping? Message us.">
@@ -12,7 +13,7 @@ import Base from '../../../layouts/Base.astro';
     <div class="playbar"><span id="progress"></span><span class="timer" id="score"></span><button class="btn" type="button" id="next">Next</button></div>
     <div id="card"></div>
   </div>
-  <div id="done" hidden><h2>Round done</h2><p id="summary"></p><div class="btn-row"><button class="btn btn-accent" type="button" id="again">Another round</button><a class="btn" href="/flashcards/">Learn the terms</a></div></div>
+  <div id="done" hidden><h2 class="h-ico"><Icon name="target" />Round done</h2><p id="summary"></p><div class="btn-row"><button class="btn btn-accent" type="button" id="again">Another round</button><a class="btn" href="/flashcards/">Learn the terms</a></div></div>
   <script>
     import { loadBank, card, saveScore, shuffle } from '../../../scripts/player.js';
     const $ = (s) => document.querySelector(s);

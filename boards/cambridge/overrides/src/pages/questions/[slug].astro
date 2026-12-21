@@ -1,4 +1,5 @@
 ---
+import { groupIcon } from '../../lib/icons.js';
 import Base from '../../layouts/Base.astro';
 import QuestionCard from '../../components/QuestionCard.astro';
 import Motif from '../../components/Motif.astro';
@@ -20,7 +21,7 @@ const essays = current.filter((q) => q.format === 'Essay');
 const shortQ = current.filter((q) => q.format !== 'Essay');
 ---
 <Base title={`${topic.name.split(':')[0]}: Cambridge A Level Sociology 9699 past-paper questions`} description={`Every Cambridge International AS and A Level Sociology (9699) past-paper question on ${topic.name.toLowerCase()} since 2021 (${current.length} parts), with mark schemes, examiners' report comments and every essay question set.`} context={`topic:${topic.slug}`}>
-  <div class="topic-head"><h1>{topic.name} <span class={`badge badge-${gi.badge}`}>{gi.short}</span></h1><Motif kind={gi.motif} /></div>
+  <div class="topic-head"><h1><Icon name={groupIcon(topic.group)} class="ico h1-ico" />{topic.name} <span class={`badge badge-${gi.badge}`}>{gi.short}</span></h1><Motif kind={gi.motif} /></div>
   <div class="where">
     <dl>
       <dt>Where it is examined</dt><dd>{gi.where}</dd>
@@ -33,15 +34,15 @@ const shortQ = current.filter((q) => q.format !== 'Essay');
 
   {deck ? <div class="btn-row"><a class="btn btn-accent" href={`/questions/${topic.slug}/terms/`}><Icon name="layers" />Key terms cards ({deck.terms.length})</a><a class="btn" href="/practice/define/"><Icon name="target" />Define-it drill</a></div> : <p class="muted">Key-term cards for this topic are being written. The past-paper questions below are ready now.</p>}
 
-  <h2>Specification statements</h2>
+  <h2 class="h-ico"><Icon name="checklist" />Specification statements</h2>
   <ul class="spec-list">{topic.statements.map((id) => <li><strong>{id}</strong> <b>{topic.statementShort?.[id]}</b>{topic.statementShort?.[id] ? ': ' : ''}{topic.statementText[id].replace(new RegExp('^' + (topic.statementShort?.[id] || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ':?\\s*'), '')}</li>)}</ul>
 
-  {essays.length > 0 && <><h2>Every essay set on this topic</h2>
+  {essays.length > 0 && <><h2 class="h-ico"><Icon name="pen" />Every essay set on this topic</h2>
   <p class="muted">Each series has three time-zone variants with different questions, so a topic can come up several times in one series.</p>
   <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Q</th><th>Marks</th><th>Title</th></tr></thead>
   <tbody>{essays.map((q) => <tr><td>{q.series}</td><td>{q.paper}{q.comp ? ` (9699/${q.comp})` : ''}</td><td><a href={`#${q.id}`}>{q.question}</a></td><td>{q.marks}</td><td>{essayTitle(q.text)}</td></tr>)}</tbody></table></div></>}
 
-  <h2>Past-paper questions</h2>
+  <h2 class="h-ico"><Icon name="file" />Past-paper questions</h2>
   <p><a class="btn" href={`/questions/${topic.slug}/print/`}><Icon name="printer" />Print this topic as a pack</a></p>
   <div class="filterbar"><div class="chips" role="group" aria-label="Filter">
     <button class="chip" type="button" aria-pressed="true" data-filter="">All ({current.length})</button>

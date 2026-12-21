@@ -6,16 +6,16 @@ import Icon from '../../components/Icon.astro';
   <h1>Mini-mock builder</h1>
   <p>Builds a paper in the exact shape of the AQA exam, one real question for each question number, each drawn from a different year. A-level Paper 1 is Education (4, 6, 10 and 30 marks), Methods in Context (20) and Theory and Methods (10). Paper 2 is your two topics, each 10, 10 and 20 marks. Paper 3 is Crime and Deviance (4, 6, 10, 30) and Theory and Methods (10, 20). Timed at 1.5 minutes a mark, like the real papers.</p>
   <div class="panel" id="setup">
-    <h3>Level</h3>
+    <h3 class="h-ico"><Icon name="layers" />Level</h3>
     <div class="chips" data-group="level"><button class="chip" type="button" data-v="A level" aria-pressed="true">A level</button><button class="chip" type="button" data-v="AS">AS</button></div>
-    <h3>Paper</h3>
+    <h3 class="h-ico"><Icon name="file" />Paper</h3>
     <div class="chips" data-group="paper"><button class="chip" type="button" data-v="Paper 1" aria-pressed="true">Paper 1</button><button class="chip" type="button" data-v="Paper 2">Paper 2</button><button class="chip" type="button" data-v="Paper 3" data-alonly>Paper 3</button></div>
     <div id="topicpick" hidden>
       <h3>Your Paper 2 topics</h3>
       <div class="chips" data-group="ta"><span class="muted" style="align-self:center">Section A:</span><button class="chip" type="button" data-v="Culture and Identity" aria-pressed="true">Culture and Identity</button><button class="chip" type="button" data-v="Families and Households">Families and Households</button><button class="chip" type="button" data-v="Health">Health</button><button class="chip" type="button" data-v="Work, Poverty and Welfare">Work, Poverty and Welfare</button></div>
       <div class="chips" data-group="tb" id="tbrow"><span class="muted" style="align-self:center">Section B:</span><button class="chip" type="button" data-v="Beliefs in Society" aria-pressed="true">Beliefs in Society</button><button class="chip" type="button" data-v="Global Development">Global Development</button><button class="chip" type="button" data-v="The Media">The Media</button><button class="chip" type="button" data-v="Stratification and Differentiation">Stratification and Differentiation</button></div>
     </div>
-    <h3>Length</h3>
+    <h3 class="h-ico"><Icon name="timer" />Length</h3>
     <div class="chips" data-group="part"><button class="chip" type="button" data-v="A" aria-pressed="true">Section A</button><button class="chip" type="button" data-v="B">Section B</button><button class="chip" type="button" data-v="full">Full paper</button></div>
     <p class="muted" id="shape"></p>
     <div><button class="btn btn-accent" type="button" id="build">Build my mock</button></div>

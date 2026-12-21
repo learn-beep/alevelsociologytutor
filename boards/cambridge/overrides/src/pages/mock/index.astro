@@ -6,13 +6,13 @@ import Icon from '../../components/Icon.astro';
   <h1>Mini-mock builder</h1>
   <p>Builds a paper in the shape of the Cambridge exam from real questions, each question drawn from a different paper where possible, with linked parts (2(a) and 2(b), 3(a) and 3(b)) kept together from the same paper. Papers 1 and 2: Section A is Questions 1 to 3 (34 marks), Section B one 26-mark essay. Paper 3: 4, 8, 12 and 26 marks. Paper 4: two 35-mark essays from different sections. Timed at 1.5 minutes a mark, the pace of the real papers.</p>
   <div class="panel" id="setup">
-    <h3>Paper</h3>
+    <h3 class="h-ico"><Icon name="file" />Paper</h3>
     <div class="chips" data-group="paper"><button class="chip" type="button" data-v="Paper 1" aria-pressed="true">Paper 1 (AS)</button><button class="chip" type="button" data-v="Paper 2">Paper 2 (AS)</button><button class="chip" type="button" data-v="Paper 3">Paper 3</button><button class="chip" type="button" data-v="Paper 4">Paper 4</button></div>
     <div id="secpick" hidden>
       <h3>Your Paper 4 sections</h3>
       <div class="chips" data-group="sec"><button class="chip" type="button" data-v="Globalisation" aria-pressed="true">Globalisation</button><button class="chip" type="button" data-v="Media" aria-pressed="true">Media</button><button class="chip" type="button" data-v="Religion">Religion</button></div>
     </div>
-    <h3>Length</h3>
+    <h3 class="h-ico"><Icon name="timer" />Length</h3>
     <div class="chips" data-group="part"><button class="chip" type="button" data-v="A" aria-pressed="true" id="partA">Section A</button><button class="chip" type="button" data-v="B" id="partB">Section B</button><button class="chip" type="button" data-v="full">Full paper</button></div>
     <p class="muted" id="shape"></p>
     <div><button class="btn btn-accent" type="button" id="build">Build my mock</button></div>

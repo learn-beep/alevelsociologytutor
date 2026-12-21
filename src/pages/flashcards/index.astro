@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { decks } from '../../lib/decks';
 ---
@@ -9,7 +10,7 @@ import { decks } from '../../lib/decks';
     <thead><tr><th>Topic</th><th>Terms</th><th>Drill</th></tr></thead>
     <tbody>{decks.map((d) => <tr><td><a href={`/questions/${d.topic}/`}>{d.name}</a></td><td><a href={`/questions/${d.topic}/terms/`}>{d.terms.length} terms</a></td><td><a href="/practice/define/">Define it</a></td></tr>)}</tbody>
   </table></div>
-  <h2>How to use them</h2>
+  <h2 class="h-ico"><Icon name="lightbulb" />How to use them</h2>
   <ul>
     <li>Say the answer out loud before you flip. Then be honest with "Knew it" or "Didn't know it": the cards you miss come back every round, the ones you know come back less often.</li>
     <li>A definition that would score 2 marks in the exam is the target: the term's meaning in one precise sentence, in the words sociologists use, with a short example only where the question asks for one.</li>

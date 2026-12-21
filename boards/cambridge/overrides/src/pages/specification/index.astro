@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import Hint from '../../components/Hint.astro';
 import spec from '../../data/spec.json';
@@ -15,7 +16,7 @@ const papers = [[1, 'Paper 1: Socialisation, Identity and Methods of Research (A
   <p class="muted"><span id="done">0</span> of {total} ticked · <button class="chip" type="button" id="clear">Clear my ticks</button></p>
   {papers.map(([n, h, tops]) => (
     <>
-      <h2 class="strand-head">{h}</h2>
+      <h2 class="strand-head h-ico"><Icon name="checklist" />{h}</h2>
       {tops.map((t) => (
         <>
           <h3>Topic {t}: {topicsByCode[String(t)].replace(/ \(Paper.*$/, '')}</h3>

@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import Base from '../../../layouts/Base.astro';
 ---
 <Base title="Quick-fire: Cambridge Sociology 9699 'describe two' 4-mark questions" description="Every 4-mark 'describe two' question from Cambridge International Sociology (9699) Papers 1, 2 and 3 as a rapid round: say two points, reveal the mark scheme, mark yourself out of 4." context="define" leadLine="Short answers fine but the essays slipping? Message us.">
@@ -12,7 +13,7 @@ import Base from '../../../layouts/Base.astro';
     <div class="playbar"><span id="progress"></span><span class="timer" id="score"></span><button class="btn" type="button" id="next">Next</button></div>
     <div id="card"></div>
   </div>
-  <div id="done" hidden><h2>Round done</h2><p id="summary"></p><div class="btn-row"><button class="btn btn-accent" type="button" id="again">Another round</button><a class="btn" href="/flashcards/">Learn the terms</a></div></div>
+  <div id="done" hidden><h2 class="h-ico"><Icon name="target" />Round done</h2><p id="summary"></p><div class="btn-row"><button class="btn btn-accent" type="button" id="again">Another round</button><a class="btn" href="/flashcards/">Learn the terms</a></div></div>
   <script>
     import { loadBank, card, saveScore, shuffle } from '../../../scripts/player.js';
     const $ = (s) => document.querySelector(s);

@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import Hint from '../../components/Hint.astro';
 import spec from '../../data/spec.json';
@@ -13,7 +14,7 @@ const papers = [['4.1', 'Paper 1: Education with Theory and Methods'], ['4.2', '
   <p class="muted"><span id="done">0</span> of {total} ticked · <button class="chip" type="button" id="clear">Clear my ticks</button></p>
   {papers.map(([n, h]) => (
     <>
-      <h2 class="strand-head">{h}</h2>
+      <h2 class="strand-head h-ico"><Icon name="checklist" />{h}</h2>
       {sections.filter((s) => s.code.startsWith(n + '.')).map((s) => (
         <section>
           <h3>{s.code} {s.title} {s.option && <span class="muted small-text">{s.option}</span>} {s.topic && <a class="small-text" href={`/questions/${s.topic}/`}>questions</a>}</h3>

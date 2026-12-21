@@ -11,7 +11,7 @@ const n30 = essays.filter((q) => q.marks === 30).length, n20 = essays.filter((q)
   <h1>Every essay title, and a timed practice tool</h1>
   <p>{n30} thirty-mark essays (A-level Papers 1 and 3), {n20} twenty-mark essays (Paper 2, Methods in Context, Theory and Methods, AS) and {n16} sixteen-mark AS research-methods essays, grouped by topic with the series each appeared in. Pick one to write under timed conditions (about 1.5 minutes a mark, the exam's pace: 45 minutes for a 30-marker, 30 for a 20-marker), then open the mark scheme with its level descriptors and indicative content and award yourself a band.</p>
   <p class="muted">Most essays give an Item: the top bands need the Item's hooks applied as well as your own knowledge, and evaluation that reaches a judgement.</p>
-  <h2>Timed essay</h2>
+  <h2 class="h-ico"><Icon name="timer" />Timed essay</h2>
   <div class="panel">
     <div class="chips" id="topic-chips">{byTopic.map(([t]) => <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.name.split(':')[0]}</button>)}</div>
     <div class="chips" data-group="marks"><button class="chip" type="button" data-v="" aria-pressed="true">Any</button><button class="chip" type="button" data-v="30">30-mark</button><button class="chip" type="button" data-v="20">20-mark</button><button class="chip" type="button" data-v="16">16-mark (AS)</button></div>
@@ -20,9 +20,9 @@ const n30 = essays.filter((q) => q.marks === 30).length, n20 = essays.filter((q)
   <div id="play" hidden>
     <div class="playbar"><span id="which"></span><span class="timer" id="timer">45:00</span><button class="btn" type="button" id="starttimer"><Icon name="timer" />Start the clock</button></div>
     <div id="card"></div>
-    <div class="panel"><h3>Award yourself a band</h3><div class="markrow" id="levels"><span>Band:</span>{[1, 2, 3, 4, 5].map((l) => <button class="chip" type="button" data-level={l}>{l}</button>)}</div><p class="muted" id="levelnote"></p></div>
+    <div class="panel"><h3 class="h-ico"><Icon name="check" />Award yourself a band</h3><div class="markrow" id="levels"><span>Band:</span>{[1, 2, 3, 4, 5].map((l) => <button class="chip" type="button" data-level={l}>{l}</button>)}</div><p class="muted" id="levelnote"></p></div>
   </div>
-  <h2>All titles by topic</h2>
+  <h2 class="h-ico"><Icon name="book" />All titles by topic</h2>
   {byTopic.map(([t, qs]) => <><h3><a href={`/questions/${t.slug}/`}>{t.name}</a> <span class="muted">({qs.length})</span></h3>
     <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Marks</th><th>Title</th></tr></thead>
     <tbody>{qs.map((q) => <tr><td>{q.series}</td><td>{q.level === 'AS' ? 'AS ' : ''}{q.paper} Q{q.question}</td><td>{q.marks}</td><td><a href={`/questions/${t.slug}/#${q.id}`}>{title(q)}</a></td></tr>)}</tbody></table></div></>)}

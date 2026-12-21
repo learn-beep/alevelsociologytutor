@@ -338,3 +338,30 @@ blockquote.review footer { color: var(--ink-2); font-size: .9rem; }
   .board-switch { font-size: .75rem; }
   .board-switch a { padding: .2rem .5rem; }
 }
+
+/* Icon headings and topic icons (the same look as the other subject sites) */
+.h-ico { display: flex; align-items: center; gap: .5rem; }
+.h-ico .ico { width: 1.3rem; height: 1.3rem; color: var(--accent-hi); flex: none; }
+h3.h-ico .ico { width: 1.1rem; height: 1.1rem; }
+label.h-ico .ico { width: 1rem; height: 1rem; }
+.t-ico { display: inline-flex; align-items: center; gap: .5rem; }
+.t-ico .ico { width: 1.1rem; height: 1.1rem; color: var(--g, var(--accent-hi)); flex: none; }
+.h1-ico { width: 2.1rem; height: 2.1rem; padding: .3rem; border-radius: .55rem; color: var(--g, var(--accent-hi)); background: color-mix(in srgb, var(--g, var(--accent-hi)) 14%, transparent); vertical-align: -.3em; margin-right: .4rem; }
+/* Colour: each section keeps its badge colour on its heading, its topic rows and its topic pages; icons sit on a soft tint */
+:root { --g1: #2b5fb3; --g2: #1f7a4d; --g3: #7b3fb3; --g4: #a86b00; --accent-hi: var(--accent); --soft: color-mix(in srgb, var(--accent) 12%, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --g1: #809fd1; --g2: #6da98b; --g3: #b08cd1; --g4: #be9040; --accent-hi: #e8640c; --soft: color-mix(in srgb, #e8640c 20%, transparent); } }
+:root[data-theme='dark'] { --g1: #809fd1; --g2: #6da98b; --g3: #b08cd1; --g4: #be9040; --accent-hi: #e8640c; --soft: color-mix(in srgb, #e8640c 20%, transparent); }
+.topic-list li:has(.badge-1), h1:has(.badge-1), h2.strand-head:has(+ .topic-list:not(#topic-list) li:first-child .badge-1), h2.strand-head:has(+ p + .topic-list:not(#topic-list) li:first-child .badge-1) { --g: var(--g1); } .topic-list li:has(.badge-2), h1:has(.badge-2), h2.strand-head:has(+ .topic-list:not(#topic-list) li:first-child .badge-2), h2.strand-head:has(+ p + .topic-list:not(#topic-list) li:first-child .badge-2) { --g: var(--g2); } .topic-list li:has(.badge-3), h1:has(.badge-3), h2.strand-head:has(+ .topic-list:not(#topic-list) li:first-child .badge-3), h2.strand-head:has(+ p + .topic-list:not(#topic-list) li:first-child .badge-3) { --g: var(--g3); } .topic-list li:has(.badge-4), h1:has(.badge-4), h2.strand-head:has(+ .topic-list:not(#topic-list) li:first-child .badge-4), h2.strand-head:has(+ p + .topic-list:not(#topic-list) li:first-child .badge-4) { --g: var(--g4); }
+h2.h-ico .ico { width: 1.9rem; height: 1.9rem; padding: .32rem; border-radius: .5rem; background: var(--soft); }
+h2.strand-head.h-ico:has(+ .topic-list:not(#topic-list) [class*='badge-']), h2.strand-head.h-ico:has(+ p + .topic-list:not(#topic-list) [class*='badge-']) { border-bottom: 2px solid color-mix(in srgb, var(--g, var(--rule)) 40%, transparent); padding-bottom: .4rem; }
+h2.strand-head.h-ico:has(+ .topic-list:not(#topic-list) [class*='badge-']) .ico, h2.strand-head.h-ico:has(+ p + .topic-list:not(#topic-list) [class*='badge-']) .ico { color: var(--g, var(--accent-hi)); background: color-mix(in srgb, var(--g, var(--accent-hi)) 14%, transparent); }
+.topic-list li:has([class*='badge-']) a { border-left: 4px solid var(--g, var(--rule)); }
+.topic-list li:has([class*='badge-']) a:hover { border-color: var(--g, var(--accent)); }
+.tile-card .ico { width: 2.4rem; height: 2.4rem; padding: .45rem; border-radius: .6rem; background: var(--soft); color: var(--accent-hi); }
+.tool-strip a .ico { color: var(--accent-hi); }
+.bottom-bar a.tutor { color: var(--accent-hi); }
+.lead-block { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
+/* On phones a row only breaks onto two lines when its badge and count would not fit beside the topic name */
+.topic-list { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 30rem) { .topic-list li a { flex-wrap: wrap; row-gap: .2rem; } .topic-list li a > span:first-child { flex: 1 1 8rem; min-width: 0; } }
+@media print { .h-ico .ico, .t-ico .ico, .h1-ico { display: none; } h2.strand-head.h-ico { border-bottom: 0; } }
