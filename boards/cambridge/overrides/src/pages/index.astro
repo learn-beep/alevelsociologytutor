@@ -16,6 +16,13 @@ const exams = allPapers.filter((p) => p.kind === 'exam').length;
 <Base title="Cambridge International AS & A Level Sociology 9699: past-paper questions by topic, mark schemes and tutors" description="Free Cambridge International AS and A Level Sociology (9699) past-paper questions sorted by syllabus topic, with mark schemes, examiners' reports, practice, essays and a grade calculator." context="home" leadLine="Not sure where to start? Tell us the year group, the papers you are sitting and your target grade and we will arrange a trial session.">
   <h1>Cambridge International AS &amp; A Level Sociology, one topic at a time</h1>
   <p>{current.toLocaleString()} question parts from {exams} Cambridge 9699 papers, March 2021 to {latest}, in every time-zone variant, plus Cambridge's specimen papers. Each is sorted by syllabus topic, with the mark scheme (its levels of response highlighted for the part) and the examiners' report one tap away. Free, no sign-up.</p>
+  <nav class="tool-strip" aria-label="Key tools">
+    <a href="/practice/"><Icon name="target" />Practice</a>
+    <a href="/past-papers/"><Icon name="file" />Past papers</a>
+    <a href="/essays/"><Icon name="pen" />Essays</a>
+    <a href="/flashcards/"><Icon name="layers" />Key terms</a>
+    <a href="/mock/"><Icon name="timer" />Mock</a>
+  </nav>
   <p class="board-note">Taking AQA (7192 or 7191) instead? The <a href="/">AQA section</a> has every AQA paper since 2016.</p>
   <p class="muted">Syllabus 9699 (first examined 2021): Paper 1 Socialisation, Identity and Methods of Research and Paper 2 The Family (AS Level); Paper 3 Education and Paper 4 Globalisation, Media and Religion (A Level). The June 2026 papers will be added when they become public.</p>
 
@@ -24,14 +31,6 @@ const exams = allPapers.filter((p) => p.kind === 'exam').length;
     <dl><div><dt>Checklist ticks</dt><dd id="pr-ticks">0</dd></div><div><dt>Questions marked</dt><dd id="pr-q">0</dd></div><div><dt>Weakest topic</dt><dd id="pr-weak">—</dd></div></dl>
     <a href="/planner/">Build a plan from these</a> · <a href="/specification/">Checklist</a>
   </div>
-
-  <nav class="tool-strip" aria-label="Key tools">
-    <a href="/practice/"><Icon name="target" />Practice</a>
-    <a href="/past-papers/"><Icon name="file" />Past papers</a>
-    <a href="/essays/"><Icon name="pen" />Essays</a>
-    <a href="/flashcards/"><Icon name="layers" />Key terms</a>
-    <a href="/mock/"><Icon name="timer" />Mock</a>
-  </nav>
 
   <label for="topic-search" class="muted h-ico"><Icon name="search" />Find a topic</label>
   <input id="topic-search" class="search" type="search" placeholder="e.g. secularisation, socialisation, family diversity" autocomplete="off" />

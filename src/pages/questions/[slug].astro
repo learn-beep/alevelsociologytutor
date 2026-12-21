@@ -34,8 +34,8 @@ const tenMark = current.filter((q) => q.marks === 10);
 
   {deck ? <div class="btn-row"><a class="btn btn-accent" href={`/questions/${topic.slug}/terms/`}><Icon name="layers" />Key terms cards ({deck.terms.length})</a><a class="btn" href="/practice/define/"><Icon name="target" />Define-it drill</a></div> : <p class="muted">Key-term cards for this topic are being written by our tutor. The past-paper questions below are ready now.</p>}
 
-  <h2 class="h-ico"><Icon name="checklist" />Specification statements</h2>
-  <ul class="spec-list">{topic.statements.map((id) => <li><strong>{id}</strong> <b>{topic.statementShort?.[id]}</b>{topic.statementShort?.[id] ? ': ' : ''}{topic.statementText[id].replace(new RegExp('^' + (topic.statementShort?.[id] || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ':?\\s*'), '')}{topic.asStatements?.includes(id) && <span class="pill pill-easy" style="margin-left:.4rem">AS</span>}</li>)}</ul>
+  <details class="spec-fold"><summary><h2 class="h-ico"><Icon name="checklist" />Specification statements <span class="muted">({topic.statements.length})</span></h2></summary>
+  <ul class="spec-list">{topic.statements.map((id) => <li><strong>{id}</strong> <b>{topic.statementShort?.[id]}</b>{topic.statementShort?.[id] ? ': ' : ''}{topic.statementText[id].replace(new RegExp('^' + (topic.statementShort?.[id] || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ':?\\s*'), '')}{topic.asStatements?.includes(id) && <span class="pill pill-easy" style="margin-left:.4rem">AS</span>}</li>)}</ul></details>
 
   {essays.length > 0 && <><h2 class="h-ico"><Icon name="pen" />Every essay set on this topic</h2>
   <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Q</th><th>Marks</th><th>Title</th></tr></thead>
