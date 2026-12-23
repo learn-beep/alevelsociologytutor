@@ -5,6 +5,7 @@ import tutors from '../../data/tutors.json';
 const tutor = tutors[0];
 const title = tutor ? `AQA A-level sociology tutor: ${tutor.name}, online one-to-one` : 'AQA A-level sociology tutor: online one-to-one lessons';
 const desc = tutor ? tutor.bio[0] : 'Online one-to-one A-level Sociology tutoring for the AQA specification, from an experienced specialist tutor. Paid trial lesson, no packages, lesson by lesson.';
+import BiologyPromo from '../../components/BiologyPromo.astro';
 ---
 <Base title={title} description={desc} context="tutors" leadLine="Tell us the year group, target grade and availability, and Mark will arrange a trial lesson.">
   {tutor ? <>
@@ -41,4 +42,5 @@ const desc = tutor ? tutor.bio[0] : 'Online one-to-one A-level Sociology tutorin
     {tutor.reviews.map((r) => <blockquote class="review"><p>{r.text}</p><footer>{'★'.repeat(r.stars)} {r.who}, {r.when}</footer></blockquote>)}
     <p class="muted">{tutor.reviewSource}.</p>
   </>}
+  <BiologyPromo placement="tutors" show={['classes']} variant="line" />
 </Base>

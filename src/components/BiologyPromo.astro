@@ -1,0 +1,47 @@
+---
+// Links to the Biology site's medical and dental school matchers and its weekly group classes.
+// All wording and addresses are in src/data/promos.json (the same file in every subject-site repo),
+// so the board builds' string replacements never touch them.
+// show: which promos to render, e.g. ['matchers', 'classes']. variant: 'block' (cards) or 'line' (one sentence each).
+// Use on board home pages, the tutor page and the enquiry thank-you page only: never on topic or paper pages.
+import promos from '../data/promos.json';
+import site from '../data/site.json';
+const { placement = 'home', show = ['matchers', 'classes'], variant = 'block' } = Astro.props;
+const source = new URL(site.domain).hostname.replace(/^www\./, '').split('.')[0];
+const tag = (url, campaign) => {
+  const [base, hash] = url.split('#');
+  return `${base}?utm_source=${source}&utm_medium=sister_site&utm_campaign=${campaign}${hash ? '#' + hash : ''}`;
+};
+const items = show.map((k) => ({ key: k, ...promos[k] })).filter((p) => p.heading);
+---
+{variant === 'line'
+  ? items.map((p) => (
+      <p class="promo-line" data-promo={p.key} data-placement={placement}>
+        {p.line}{' '}
+        {p.links.map((l, i) => <>{i > 0 && ' · '}<a href={tag(l.url, p.campaign)}>{l.label}</a></>)}
+      </p>
+    ))
+  : (
+    <section class="promo-grid" aria-label="From our A-level Biology site">
+      {items.map((p) => (
+        <div class="promo" data-promo={p.key} data-placement={placement}>
+          <h2>{p.heading}</h2>
+          <p>{p.text}</p>
+          {p.facts && <p>{p.facts}</p>}
+          <div class="btn-row">
+            {p.links.map((l) => <a class="btn" href={tag(l.url, p.campaign)}>{l.label}</a>)}
+          </div>
+          {p.other && <p class="muted small-text">{p.other.text}{' '}<a href={tag(p.other.url, p.campaign)}>{p.other.label}</a></p>}
+        </div>
+      ))}
+    </section>
+  )}
+<script is:inline>
+  if (!window.__promoBound) { window.__promoBound = true;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-promo] a');
+    if (!a || typeof window.gtag !== 'function') return;
+    var box = a.closest('[data-promo]');
+    window.gtag('event', 'promo_click', { promo: box.getAttribute('data-promo'), placement: box.getAttribute('data-placement'), link_text: a.textContent.trim(), link_url: a.href });
+  }); }
+</script>

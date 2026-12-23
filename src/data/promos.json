@@ -1,0 +1,51 @@
+{
+  "matchers": {
+    "campaign": "matchers",
+    "heading": "Applying for medicine or dentistry?",
+    "text": "Free tools that compare your grades and UCAT score with what each UK school asks for.",
+    "line": "Thinking about medicine or dentistry? See which schools fit your grades:",
+    "links": [
+      {
+        "label": "Medical school matcher",
+        "url": "https://www.alevelbiologytutor.com/medicine-applications"
+      },
+      {
+        "label": "Dental school matcher",
+        "url": "https://www.alevelbiologytutor.com/dental-school-matcher"
+      }
+    ]
+  },
+  "classes": {
+    "campaign": "group_classes",
+    "heading": "Taking A-level Biology too?",
+    "text": "Finally understand the topics you find hard, and practise the exam questions that go with them. More confidence, better grades.",
+    "line": "Taking A-level Biology too? Finally understand the topics you find hard in weekly online group classes for AQA and OCR A, £45 a class:",
+    "links": [
+      {
+        "label": "AQA Biology classes",
+        "url": "https://www.alevelbiologytutor.com/weekly-group-tutorials#aqa"
+      },
+      {
+        "label": "OCR A Biology classes",
+        "url": "https://www.alevelbiologytutor.com/weekly-group-tutorials#ocr-a"
+      }
+    ],
+    "facts": "Weekly online group classes for AQA and OCR A, Year 12 and Year 13, with Tom, a Biology teacher for nearly 30 years. £45 a class, pay after each lesson."
+  },
+  "matchersGcse": {
+    "campaign": "matchers",
+    "heading": "Thinking about becoming a doctor or a dentist?",
+    "text": "These free tools show which grades UK medical and dental schools ask for, GCSEs included, so you can plan your A-levels with that in mind.",
+    "line": "Thinking about becoming a doctor or a dentist? See which grades the schools ask for, GCSEs included:",
+    "links": [
+      {
+        "label": "Medical school matcher",
+        "url": "https://www.alevelbiologytutor.com/medicine-applications"
+      },
+      {
+        "label": "Dental school matcher",
+        "url": "https://www.alevelbiologytutor.com/dental-school-matcher"
+      }
+    ]
+  }
+}

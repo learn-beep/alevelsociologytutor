@@ -390,3 +390,13 @@ h2.strand-head.h-ico:has(+ .topic-list:not(#topic-list) [class*='badge-']) .ico,
 .spec-fold[open] > summary::after { content: 'Hide'; }
 .spec-fold > summary:hover { border-color: var(--accent); }
 .spec-fold[open] > summary { margin-bottom: .75rem; }
+
+/* Biology promos (matchers and group classes): board home pages, tutor page and thank-you page only */
+.promo-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 48rem) { .promo-grid { grid-template-columns: 1fr 1fr; } }
+.promo { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: .5rem; padding: 1rem; }
+.promo h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.promo p { margin: 0 0 .5rem; }
+.promo .btn-row { margin: .5rem 0; }
+.promo-line { margin: .75rem 0; }
+@media print { .promo-grid, .promo-line { display: none !important; } }
