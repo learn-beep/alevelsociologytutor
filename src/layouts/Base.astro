@@ -6,6 +6,7 @@ import BottomBar from '../components/BottomBar.astro';
 import Footer from '../components/Footer.astro';
 import LeadBlock from '../components/LeadBlock.astro';
 import site from '../data/site.json';
+import Crumbs from '../components/Crumbs.astro';
 const { title, description = 'Free AQA A-level Sociology past-paper questions, mark schemes, examiner comments and practice, with AQA specialist tutors.', context = 'site', lead = true, leadLine } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.domain).href;
 const isHome = Astro.url.pathname === '/';
@@ -19,6 +20,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <Crumbs title={title} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/favicon-192.png" />

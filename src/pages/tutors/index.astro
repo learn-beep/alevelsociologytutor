@@ -1,6 +1,7 @@
 ---
 import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
+import TutorLd from '../../components/TutorLd.astro';
 import tutors from '../../data/tutors.json';
 const tutor = tutors[0];
 const title = tutor ? `AQA A-level sociology tutor: ${tutor.name}, online one-to-one` : 'AQA A-level sociology tutor: online one-to-one lessons';
@@ -8,6 +9,7 @@ const desc = tutor ? tutor.bio[0] : 'Online one-to-one A-level Sociology tutorin
 import BiologyPromo from '../../components/BiologyPromo.astro';
 ---
 <Base title={title} description={desc} context="tutors" leadLine="Tell us the year group, target grade and availability, and Mark will arrange a trial lesson.">
+  <TutorLd />
   {tutor ? <>
     <div class="tutor-head">
       {tutor.photo && <img class="tutor-photo" src={tutor.photo} alt={tutor.name} width="160" height="160" />}
