@@ -7,8 +7,9 @@
     {"series": "June 2023", "max": 240, "A*": 185, "A": 165, "B": 139, "C": 114, "D": 89, "E": 64},
     {"series": "June 2022", "max": 240, "A*": 177, "A": 157, "B": 131, "C": 105, "D": 79, "E": 54}
   ],
-  "asSource": "AQA's AS grade boundaries document, June 2025. AS Sociology is out of 120 (two 60-mark papers).",
+  "asSource": "AQA's AS grade boundaries documents, June 2025 and June 2026. AS Sociology is out of 120 (two 60-mark papers).",
   "as": [
+    {"series": "June 2026", "max": 120, "A": 80, "B": 72, "C": 64, "D": 56, "E": 49},
     {"series": "June 2025", "max": 120, "A": 83, "B": 75, "C": 67, "D": 59, "E": 51}
   ]
 }

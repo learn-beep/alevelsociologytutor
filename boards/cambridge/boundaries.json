@@ -1,6 +1,54 @@
 {
-  "source": "Cambridge's grade threshold documents for 9699, one for each series (June, November and, for India, March). A level is out of 240: the four papers' raw marks (60 + 60 + 50 + 70) add up to Cambridge's maximum mark after weighting. AS Level is Papers 1 and 2, out of 120. Each option is one variant of the papers: option AY, for example, is papers 12, 22, 32 and 42. There is no A* at AS Level.",
+  "source": "Cambridge's grade threshold documents for 9699, one for each series (June, November and, for India, March). A level is out of 240: the four papers' raw marks (60 + 60 + 50 + 70) add up to Cambridge's maximum mark after weighting. AS Level is Papers 1 and 2, out of 120. Each option is one variant of the papers: option AY, for example, is papers 12, 22, 32 and 42. There is no A* at AS Level. From 2026 Cambridge's documents list each set of papers without an option code.",
   "alevel": [
+    {
+      "series": "June 2026",
+      "option": "",
+      "papers": "11/21/31/41",
+      "max": 240,
+      "A*": 175,
+      "A": 159,
+      "B": 143,
+      "C": 126,
+      "D": 109,
+      "E": 93
+    },
+    {
+      "series": "June 2026",
+      "option": "",
+      "papers": "12/22/32/42",
+      "max": 240,
+      "A*": 175,
+      "A": 159,
+      "B": 143,
+      "C": 126,
+      "D": 110,
+      "E": 94
+    },
+    {
+      "series": "June 2026",
+      "option": "",
+      "papers": "13/23/33/43",
+      "max": 240,
+      "A*": 178,
+      "A": 162,
+      "B": 146,
+      "C": 129,
+      "D": 113,
+      "E": 97
+    },
+    {
+      "series": "March 2026",
+      "option": "",
+      "papers": "12/22/32/42",
+      "max": 240,
+      "A*": 183,
+      "A": 167,
+      "B": 151,
+      "C": 132,
+      "D": 114,
+      "E": 96
+    },
     {
       "series": "November 2025",
       "option": "AX",
@@ -399,6 +447,50 @@
     }
   ],
   "as": [
+    {
+      "series": "June 2026",
+      "option": "",
+      "papers": "11/21",
+      "max": 120,
+      "A": 74,
+      "B": 65,
+      "C": 55,
+      "D": 46,
+      "E": 37
+    },
+    {
+      "series": "June 2026",
+      "option": "",
+      "papers": "12/22",
+      "max": 120,
+      "A": 74,
+      "B": 65,
+      "C": 55,
+      "D": 46,
+      "E": 37
+    },
+    {
+      "series": "June 2026",
+      "option": "",
+      "papers": "13/23",
+      "max": 120,
+      "A": 77,
+      "B": 68,
+      "C": 58,
+      "D": 49,
+      "E": 40
+    },
+    {
+      "series": "March 2026",
+      "option": "",
+      "papers": "12/22",
+      "max": 120,
+      "A": 76,
+      "B": 69,
+      "C": 61,
+      "D": 53,
+      "E": 45
+    },
     {
       "series": "November 2025",
       "option": "SX",
