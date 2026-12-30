@@ -7,7 +7,7 @@ const areas = Object.entries(weighting.areas).filter(([code]) => code.split('.')
 const series = [...new Set(allPapers.filter((p) => p.spec === '7192' && p.kind === 'exam').map((p) => p.series))].reverse();
 const marks = (s, area) => allPapers.filter((p) => p.spec === '7192' && p.series === s).reduce((n, p) => n + (weighting.byPaper[p.id]?.[area] || 0), 0);
 ---
-<Base title="What comes up in AQA A-level Sociology: marks by topic, 2016–2025" context="analysis">
+<Base title="What comes up in AQA A-level Sociology: marks by topic, 2016–2025" description="Marks set on each topic of the AQA A-level Sociology specification in every series, counted from our tagging of every question part and shown as a heat map." context="analysis">
   <h1>What comes up, paper by paper</h1>
   <p>Marks set on each topic area across the three A-level papers in each series, counted from the content each question assesses. Darker cells carry more marks; the right-hand column is the total since the first series. Paper 2 sets 40 marks on every one of its eight topics each series (students answer two), so those rows are steady; the interest is in Education, Crime and Deviance and Theory and Methods, where the balance between Papers 1 and 3 shifts.</p>
   <Heatmap areas={areas} series={series} value={marks} title="Marks by topic by series" short={(s) => s.replace('June ', 'Jun ').replace('November ', 'Nov ').replace('October ', 'Oct ').replace(' 20', ' ')} />

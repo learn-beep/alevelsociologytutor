@@ -5,7 +5,7 @@ import { allPapers, AQA_MATERIALS } from '../../lib/data';
 const seriesList = [...new Set([...allPapers].sort((a, b) => b.year - a.year).map((p) => p.series))];
 const cell = (series, spec, n) => allPapers.find((p) => p.series === series && p.spec === spec && p.paperNo === n);
 ---
-<Base title="AQA A-level Sociology past papers (7192 and AS 7191) 2016–2025 with question-by-question tables" context="past-papers">
+<Base title="AQA A-level Sociology past papers (7192 and AS 7191) 2016–2025 with question-by-question tables" description="Every AQA A-level Sociology (7192) and AS (7191) past paper since 2016, plus the specimen papers. Each paper page lists every question with its topic, marks and type, with the mark schemes and the examiners' comments." context="past-papers">
   <h1>AQA A-level Sociology past papers</h1>
   <p>Every 7192 and 7191 series since 2016, plus AQA's specimen papers. Each paper page lists every question with its topic, marks, assessment objectives and type, and shows the questions with their mark schemes and examiner's comments. AQA's own site now starts at November 2020; the June 2016–2019 papers here are AQA's original papers, taken from copies kept online.</p>
   <p><a class="btn" href={AQA_MATERIALS} rel="noopener">AQA's assessment resources</a></p>
